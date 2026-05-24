@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa Lina — A Stay in Tagaytay</title>
+  <meta name="description" content="Casa Lina. A two-bedroom ridge home above Taal Lake. Privately hosted on Airbnb. Tagaytay, Cavite.">
+  <meta property="og:title" content="Casa Lina — Tagaytay">
+  <meta property="og:description" content="A small house with a long view. Two bedrooms, one terrace, all of Taal.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200&q=80">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+  /* ─────────────────────────────────
+     RESET
+  ───────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #f7f5f1;
+    color: #1a1816;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* ─────────────────────────────────
+     TOKENS
+  ───────────────────────────────── */
+  :root {
+    --ink:       #1a1816;
+    --deep:      #20211e;
+    --moss:      #5c6a4a;
+    --moss-dk:   #4a5639;
+    --terra:     #b87a52;
+    --bone:      #f7f5f1;
+    --linen:     #ece5d8;
+    --parch:     #fbf9f4;
+    --stone:     #807468;
+    --rule:      rgba(26,24,22,0.1);
+    --rule-lt:   rgba(247,245,241,0.12);
+    --display:   'Cormorant Garamond', Georgia, serif;
+    --body:      'Inter', system-ui, sans-serif;
+    --nav-h:     64px;
+    --max:       1200px;
+  }
+
+  /* ─────────────────────────────────
+     UTILITY
+  ───────────────────────────────── */
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+
+  /* ─────────────────────────────────
+     NAV
+  ───────────────────────────────── */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    height: var(--nav-h);
+    transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    border-bottom: 1px solid transparent;
+  }
+  #nav.solid {
+    background: rgba(251, 249, 244, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: var(--rule);
+    box-shadow: 0 1px 24px rgba(26,24,22,0.06);
+  }
+  .nav-inner {
+    display: flex; align-items: center; gap: 2rem;
+    height: 100%; max-width: var(--max); margin: 0 auto; padding: 0 2rem;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 1.45rem; font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #fff;
+    transition: color 0.4s;
+    flex-shrink: 0;
+  }
+  #nav.solid .nav-logo { color: var(--ink); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+    margin-left: auto;
+  }
+  .nav-links a {
+    font-size: 0.68rem; font-weight: 400;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    transition: color 0.25s;
+    position: relative; padding-bottom: 2px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+    background: var(--terra);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a.active { color: #fff; }
+  .nav-links a.active::after { transform: scaleX(1); }
+  #nav.solid .nav-links a { color: var(--stone); }
+  #nav.solid .nav-links a:hover,
+  #nav.solid .nav-links a.active { color: var(--ink); }
+  .nav-social {
+    display: flex; align-items: center; gap: 1rem;
+    border-left: 1px solid rgba(255,255,255,0.15);
+    padding-left: 2rem; margin-left: 0.5rem;
+  }
+  #nav.solid .nav-social { border-color: var(--rule); }
+  .nav-social a {
+    width: 18px; height: 18px;
+    color: rgba(255,255,255,0.45);
+    transition: color 0.25s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-social a:hover { color: #fff; }
+  #nav.solid .nav-social a { color: var(--stone); }
+  #nav.solid .nav-social a:hover { color: var(--ink); }
+  .nav-social svg { width: 16px; height: 16px; }
+  .nav-cta {
+    display: inline-block;
+    padding: 0.55rem 1.4rem;
+    font-size: 0.62rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    background: var(--terra); color: #fff;
+    border: 1px solid var(--terra);
+    transition: background 0.25s, border-color 0.25s;
+    flex-shrink: 0;
+  }
+  .nav-cta:hover { background: #a36a44; border-color: #a36a44; }
+  .nav-hamburger {
+    display: none; background: none; border: none;
+    flex-direction: column; gap: 5px; padding: 4px; margin-left: auto;
+  }
+  .nav-hamburger span {
+    display: block; width: 22px; height: 1.5px;
+    background: #fff; transition: background 0.4s, transform 0.3s, opacity 0.3s;
+    transform-origin: center;
+  }
+  #nav.solid .nav-hamburger span { background: var(--ink); }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .nav-drawer {
+    display: none; position: fixed;
+    top: var(--nav-h); left: 0; right: 0;
+    background: var(--parch);
+    border-bottom: 1px solid var(--rule);
+    flex-direction: column; z-index: 499;
+    box-shadow: 0 12px 40px rgba(26,24,22,0.1);
+  }
+  .nav-drawer.open { display: flex; }
+  .nav-drawer a {
+    padding: 1rem 2rem;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--stone);
+    border-bottom: 1px solid var(--rule);
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-drawer a:last-child { border-bottom: none; }
+  .nav-drawer a:hover { color: var(--ink); background: var(--linen); }
+
+  /* ─────────────────────────────────
+     HERO
+  ───────────────────────────────── */
+  #hero {
+    position: relative;
+    height: 100vh; min-height: 640px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1800&q=85') center/cover no-repeat;
+    transform: scale(1.04);
+    transition: transform 8s ease;
+  }
+  #hero.loaded .hero-bg { transform: scale(1); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(26,24,22,0.5) 0%,
+      rgba(26,24,22,0.6) 50%,
+      rgba(26,24,22,0.8) 100%
+    );
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 1.5rem;
+    display: flex; flex-direction: column; align-items: center;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+  }
+  #hero.loaded .hero-content { opacity: 1; transform: none; }
+  .hero-eyebrow {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    font-weight: 500; color: var(--terra);
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: ''; display: block; height: 1px; width: 40px; background: var(--terra);
+  }
+  .hero-content h1 {
+    font-family: var(--display);
+    font-size: clamp(3.2rem, 7.5vw, 7.5rem);
+    font-weight: 400; line-height: 1.05;
+    color: #fff; letter-spacing: -0.01em;
+    margin-bottom: 1.75rem;
+  }
+  .hero-content h1 em { font-style: italic; color: rgba(255,255,255,0.6); }
+  .hero-sub {
+    font-size: clamp(0.82rem, 1.5vw, 0.95rem);
+    font-weight: 300; line-height: 1.9;
+    color: rgba(255,255,255,0.55);
+    max-width: 460px; margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .btn-hero-primary {
+    display: inline-block;
+    padding: 0.85rem 2.25rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    background: var(--terra); color: #fff;
+    border: 1px solid var(--terra);
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .btn-hero-primary:hover { background: #a36a44; border-color: #a36a44; }
+  .btn-hero-ghost {
+    display: inline-block;
+    padding: 0.85rem 2.25rem;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    background: transparent; color: rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: color 0.25s, border-color 0.25s;
+  }
+  .btn-hero-ghost:hover { color: #fff; border-color: rgba(255,255,255,0.7); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+  }
+  .hero-scroll span {
+    font-size: 0.55rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(255,255,255,0.3); font-weight: 500;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 52px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50%       { opacity: 1;   transform: scaleY(0.85); }
+  }
+  /* hero quick-facts strip */
+  .hero-facts {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    z-index: 3;
+    background: rgba(26,24,22,0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-facts-inner {
+    max-width: var(--max); margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 0 2rem;
+  }
+  .hero-fact {
+    padding: 1.4rem 0;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .hero-fact:last-child { border-right: none; }
+  .hf-num {
+    font-family: var(--display); font-size: 1.8rem;
+    font-weight: 500; color: #fff; line-height: 1; display: block;
+  }
+  .hf-lbl {
+    font-size: 0.56rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); display: block; margin-top: 0.4rem;
+  }
+
+  /* ─────────────────────────────────
+     ABOUT
+  ───────────────────────────────── */
+  #about { background: var(--parch); padding: 9rem 0 0; }
+  .about-main {
+    display: grid; grid-template-columns: 5fr 6fr;
+    gap: 5rem; align-items: start;
+    padding-bottom: 7rem;
+  }
+  .about-img-col { position: relative; }
+  .about-img-frame {
+    overflow: hidden;
+    aspect-ratio: 3/4;
+  }
+  .about-img-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .about-img-frame:hover img { transform: scale(1.04); }
+  .about-badge {
+    position: absolute; bottom: -2rem; right: -2rem;
+    background: var(--terra);
+    padding: 1.75rem 2.25rem;
+    text-align: right;
+  }
+  .about-badge-num {
+    font-family: var(--display); font-size: 3.4rem; font-weight: 500;
+    color: #fff; line-height: 1; display: block;
+  }
+  .about-badge-lbl {
+    font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); display: block; margin-top: 0.3rem;
+  }
+  .about-copy { padding-top: 1rem; }
+  .about-copy .eyebrow { display: block; margin-bottom: 1.75rem; }
+  .about-copy h2 {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 400; line-height: 1.1;
+    letter-spacing: -0.01em; margin-bottom: 2.25rem;
+  }
+  .about-copy h2 em { font-style: italic; color: var(--terra); }
+  .about-copy p {
+    font-size: 0.88rem; font-weight: 300;
+    line-height: 1.95; color: var(--stone);
+    margin-bottom: 1.2rem;
+  }
+  .about-copy p:last-of-type { margin-bottom: 0; }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin-top: 3.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .about-stat {
+    padding: 1.75rem 0;
+    border-right: 1px solid var(--rule);
+  }
+  .about-stat:first-child { padding-right: 1.5rem; }
+  .about-stat:nth-child(2) { padding: 1.75rem 1.5rem; }
+  .about-stat:last-child { border-right: none; padding-left: 1.5rem; }
+  .stat-num {
+    font-family: var(--display); font-size: 3rem; font-weight: 500;
+    color: var(--ink); line-height: 1; display: block;
+  }
+  .stat-lbl {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--stone); display: block; margin-top: 0.5rem;
+  }
+  /* host card */
+  .host-strip {
+    background: var(--ink);
+    padding: 5rem 0;
+  }
+  .host-inner {
+    display: grid; grid-template-columns: auto 1fr auto;
+    gap: 2.5rem; align-items: center;
+    max-width: 980px; margin: 0 auto;
+  }
+  .host-avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--terra);
+    flex-shrink: 0;
+  }
+  .host-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .host-body span.host-label {
+    font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--terra); display: block; margin-bottom: 0.6rem;
+  }
+  .host-body h4 {
+    font-family: var(--display);
+    font-size: 1.7rem; font-weight: 500;
+    color: #fff; margin-bottom: 0.5rem;
+  }
+  .host-body p {
+    font-size: 0.82rem; font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7; max-width: 480px;
+  }
+  .host-meta {
+    text-align: right;
+  }
+  .host-meta .hm-row {
+    display: flex; align-items: center; gap: 0.5rem;
+    justify-content: flex-end;
+    margin-bottom: 0.6rem;
+  }
+  .host-meta .hm-row:last-child { margin-bottom: 0; }
+  .host-meta .hm-num {
+    font-family: var(--display); font-size: 1.3rem; font-weight: 500;
+    color: #fff;
+  }
+  .host-meta .hm-lbl {
+    font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* ─────────────────────────────────
+     GALLERY
+  ───────────────────────────────── */
+  #gallery {
+    background: var(--linen);
+    padding: 9rem 0;
+  }
+  .gallery-top {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; gap: 2rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 4rem; flex-wrap: wrap;
+  }
+  .gallery-top h2 {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 400; line-height: 1.08; letter-spacing: -0.01em;
+  }
+  .gallery-top h2 em { font-style: italic; color: var(--terra); }
+  .gallery-top p {
+    max-width: 280px; font-size: 0.8rem;
+    font-weight: 300; line-height: 1.85; color: var(--stone);
+    text-align: right;
+  }
+  .gal-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 240px 240px;
+    gap: 0.85rem;
+  }
+  .gal-tile {
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .gal-tile img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .gal-tile:hover img { transform: scale(1.06); }
+  .gal-tile::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,24,22,0.4), transparent 50%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .gal-tile:hover::after { opacity: 1; }
+  .gal-cap {
+    position: absolute; bottom: 1rem; left: 1rem;
+    z-index: 2; opacity: 0; transform: translateY(6px);
+    transition: opacity 0.3s, transform 0.3s;
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 500; color: #fff;
+  }
+  .gal-tile:hover .gal-cap { opacity: 1; transform: none; }
+  .gal-tile.big { grid-column: 1 / 2; grid-row: 1 / 3; }
+
+  /* ─────────────────────────────────
+     ROOMS
+  ───────────────────────────────── */
+  #rooms { background: var(--parch); padding: 9rem 0; }
+  .rooms-top {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; gap: 2rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 5rem; flex-wrap: wrap;
+  }
+  .rooms-top h2 {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 400; line-height: 1.08; letter-spacing: -0.01em;
+  }
+  .rooms-top h2 em { font-style: italic; color: var(--terra); }
+  .rooms-top p {
+    max-width: 320px; font-size: 0.8rem;
+    font-weight: 300; line-height: 1.85; color: var(--stone);
+    text-align: right;
+  }
+  .rooms-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+  .room-card {}
+  .room-img-frame {
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    margin-bottom: 1.5rem;
+  }
+  .room-img-frame img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .room-card:hover .room-img-frame img { transform: scale(1.05); }
+  .room-num {
+    font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--terra); font-weight: 500; margin-bottom: 0.6rem; display: block;
+  }
+  .room-card h3 {
+    font-family: var(--display);
+    font-size: 1.7rem; font-weight: 500;
+    line-height: 1.2; margin-bottom: 0.85rem;
+  }
+  .room-card p {
+    font-size: 0.82rem; font-weight: 300;
+    line-height: 1.8; color: var(--stone);
+    margin-bottom: 1.25rem;
+  }
+  .room-specs {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .room-spec {
+    display: inline-block;
+    font-size: 0.6rem; letter-spacing: 0.14em;
+    text-transform: uppercase; font-weight: 500;
+    color: var(--stone);
+    border: 1px solid var(--rule);
+    padding: 0.3rem 0.65rem;
+  }
+
+  /* ─────────────────────────────────
+     AMENITIES
+  ───────────────────────────────── */
+  #amenities {
+    background: var(--ink);
+    padding: 9rem 0;
+    color: #fff;
+  }
+  .am-top {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; gap: 2rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--rule-lt);
+    margin-bottom: 5rem; flex-wrap: wrap;
+  }
+  .am-top .eyebrow { color: var(--terra); display: block; margin-bottom: 1rem; }
+  .am-top h2 {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 400; line-height: 1.08; letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .am-top h2 em { font-style: italic; color: rgba(255,255,255,0.45); }
+  .am-top p {
+    max-width: 320px; font-size: 0.8rem;
+    font-weight: 300; line-height: 1.85; color: rgba(255,255,255,0.4);
+    text-align: right;
+  }
+  .am-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule-lt);
+    border-left: 1px solid var(--rule-lt);
+  }
+  .am-cat {
+    padding: 2.25rem 1.75rem;
+    border-right: 1px solid var(--rule-lt);
+    border-bottom: 1px solid var(--rule-lt);
+  }
+  .am-cat h4 {
+    font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+    font-weight: 500; color: var(--terra);
+    padding-bottom: 1rem; margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule-lt);
+  }
+  .am-list { list-style: none; }
+  .am-list li {
+    font-size: 0.8rem; font-weight: 300;
+    color: rgba(255,255,255,0.6); padding: 0.4rem 0;
+    line-height: 1.5;
+    display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .am-list li::before {
+    content: ''; display: block;
+    width: 4px; height: 4px; margin-top: 0.55rem;
+    background: var(--terra); border-radius: 50%; flex-shrink: 0;
+  }
+
+  /* ─────────────────────────────────
+     RATES
+  ───────────────────────────────── */
+  #rates { background: var(--linen); padding: 9rem 0; }
+  .rates-top {
+    text-align: center; margin-bottom: 5rem;
+  }
+  .rates-top .eyebrow { display: inline-block; margin-bottom: 1.25rem; }
+  .rates-top h2 {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 400; line-height: 1.1; letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+  .rates-top h2 em { font-style: italic; color: var(--terra); }
+  .rates-top p {
+    max-width: 540px; margin: 0 auto;
+    font-size: 0.85rem; font-weight: 300;
+    line-height: 1.9; color: var(--stone);
+  }
+  .rates-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .rate-card {
+    background: var(--parch);
+    padding: 3rem 2.25rem;
+    border: 1px solid var(--rule);
+    text-align: center;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .rate-card:hover { border-color: var(--terra); transform: translateY(-3px); }
+  .rate-card.featured {
+    background: var(--ink); color: #fff;
+    border-color: var(--ink);
+  }
+  .rate-card.featured:hover { border-color: var(--terra); }
+  .rate-tag {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    font-size: 0.52rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 500; color: var(--terra);
+    border: 1px solid var(--terra);
+    padding: 0.2rem 0.55rem;
+  }
+  .rate-label {
+    font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+    font-weight: 500; color: var(--terra); margin-bottom: 1.5rem;
+    display: block;
+  }
+  .rate-num {
+    font-family: var(--display); font-size: 3.4rem; font-weight: 500;
+    line-height: 1; margin-bottom: 0.4rem;
+    display: block;
+  }
+  .rate-card.featured .rate-num { color: #fff; }
+  .rate-unit {
+    font-size: 0.72rem; font-weight: 300; color: var(--stone);
+    margin-bottom: 2rem; display: block;
+  }
+  .rate-card.featured .rate-unit { color: rgba(255,255,255,0.45); }
+  .rate-list {
+    list-style: none; text-align: left;
+    margin-bottom: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .rate-card.featured .rate-list { border-color: rgba(255,255,255,0.1); }
+  .rate-list li {
+    font-size: 0.78rem; font-weight: 300;
+    color: var(--stone); padding: 0.45rem 0;
+    line-height: 1.5;
+  }
+  .rate-card.featured .rate-list li { color: rgba(255,255,255,0.55); }
+  .rate-list li strong { color: var(--ink); font-weight: 500; }
+  .rate-card.featured .rate-list li strong { color: #fff; }
+  .rate-btn {
+    display: block; width: 100%;
+    padding: 0.85rem;
+    font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500;
+    background: var(--terra); color: #fff;
+    border: 1px solid var(--terra);
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .rate-btn:hover { background: #a36a44; border-color: #a36a44; }
+  .rates-note {
+    text-align: center; margin-top: 3rem;
+    font-size: 0.76rem; font-weight: 300;
+    color: var(--stone); line-height: 1.8;
+  }
+
+  /* ─────────────────────────────────
+     REVIEWS
+  ───────────────────────────────── */
+  #reviews { background: var(--parch); padding: 9rem 0; }
+  .reviews-top {
+    display: grid; grid-template-columns: 1fr 1.2fr;
+    gap: 4rem; align-items: end;
+    padding-bottom: 4rem;
+    margin-bottom: 5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .reviews-top h2 {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 400; line-height: 1.08; letter-spacing: -0.01em;
+  }
+  .reviews-top h2 em { font-style: italic; color: var(--terra); }
+  .rating-overall {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .rating-num {
+    font-family: var(--display); font-size: 4rem;
+    font-weight: 500; line-height: 1; color: var(--ink);
+  }
+  .rating-meta {
+    font-size: 0.78rem; font-weight: 300;
+    color: var(--stone); line-height: 1.6;
+  }
+  .rating-meta strong { color: var(--ink); font-weight: 500; }
+  .rating-breakdown {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem 2rem;
+  }
+  .rb-row {
+    display: flex; justify-content: space-between;
+    align-items: center; gap: 0.75rem;
+  }
+  .rb-label {
+    font-size: 0.78rem; font-weight: 300; color: var(--stone);
+  }
+  .rb-score {
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .rb-bar {
+    width: 90px; height: 2px;
+    background: var(--rule); position: relative;
+  }
+  .rb-bar::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--terra); width: var(--w, 100%);
+  }
+  .rb-val {
+    font-size: 0.76rem; font-weight: 500; color: var(--ink);
+    min-width: 22px; text-align: right;
+  }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .review-card {
+    padding: 2rem;
+    background: var(--bone);
+    border: 1px solid var(--rule);
+  }
+  .review-stars {
+    color: var(--terra); font-size: 0.72rem;
+    letter-spacing: 0.15em; margin-bottom: 1.25rem;
+  }
+  .review-card blockquote {
+    font-family: var(--display);
+    font-size: 1.05rem; font-weight: 400;
+    font-style: italic;
+    line-height: 1.5; color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .review-author {
+    display: flex; align-items: center; gap: 0.85rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .ra-avatar {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--linen);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display);
+    font-size: 0.95rem; font-weight: 500;
+    color: var(--terra);
+    flex-shrink: 0;
+  }
+  .ra-body strong {
+    display: block; font-size: 0.82rem;
+    font-weight: 500; color: var(--ink);
+  }
+  .ra-body span {
+    display: block;
+    font-size: 0.66rem; letter-spacing: 0.12em;
+    color: var(--stone); margin-top: 0.15rem;
+  }
+
+  /* ─────────────────────────────────
+     CONTACT
+  ───────────────────────────────── */
+  #contact { background: var(--deep); }
+  .contact-head {
+    padding: 7rem 0 5rem;
+    border-bottom: 1px solid var(--rule-lt);
+  }
+  .contact-head-inner {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; gap: 2rem; flex-wrap: wrap;
+  }
+  .contact-head .eyebrow { color: var(--terra); display: block; margin-bottom: 1.25rem; }
+  .contact-head h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400; line-height: 1.1;
+    color: #fff; letter-spacing: -0.01em;
+  }
+  .contact-head h2 em { font-style: italic; color: rgba(255,255,255,0.45); }
+  .contact-head-note {
+    max-width: 300px; font-size: 0.8rem;
+    font-weight: 300; line-height: 1.9;
+    color: rgba(255,255,255,0.35); text-align: right;
+  }
+  /* info strip */
+  .contact-info-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--rule-lt);
+  }
+  .contact-info-block {
+    padding: 3rem 0;
+    border-right: 1px solid var(--rule-lt);
+  }
+  .contact-info-block:nth-child(2) { padding: 3rem 3rem; }
+  .contact-info-block:last-child { border-right: none; padding-left: 3rem; }
+  .ci-label {
+    font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+    font-weight: 500; color: var(--terra); margin-bottom: 1.25rem; display: block;
+  }
+  .ci-body {
+    font-size: 0.85rem; font-weight: 300;
+    line-height: 1.9; color: rgba(255,255,255,0.55);
+  }
+  .ci-body strong { font-weight: 400; color: rgba(255,255,255,0.75); }
+  .ci-body a { color: rgba(255,255,255,0.55); transition: color 0.2s; }
+  .ci-body a:hover { color: rgba(255,255,255,0.9); }
+  .hours-list { display: flex; flex-direction: column; gap: 0.25rem; }
+  .hours-row {
+    display: flex; gap: 0.75rem;
+    font-size: 0.82rem; font-weight: 300;
+    color: rgba(255,255,255,0.5);
+  }
+  .hours-row span:first-child { min-width: 108px; color: rgba(255,255,255,0.35); }
+  .contact-social { display: flex; gap: 1.25rem; margin-top: 1.5rem; }
+  .contact-social a {
+    display: flex; align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.35);
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .contact-social a:hover { border-color: var(--terra); color: var(--terra); }
+  .contact-social svg { width: 15px; height: 15px; }
+  /* form + map grid */
+  .contact-body {
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .contact-form-wrap {
+    padding: 4rem 0 6rem;
+    border-right: 1px solid var(--rule-lt);
+    padding-right: 4rem;
+  }
+  .contact-form-wrap h3 {
+    font-family: var(--display); font-size: 1.7rem;
+    font-weight: 500; color: #fff; margin-bottom: 2.25rem;
+  }
+  .cform { display: flex; flex-direction: column; gap: 1rem; }
+  .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .cf-group { display: flex; flex-direction: column; gap: 0.45rem; }
+  .cf-group label {
+    font-size: 0.58rem; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 500;
+    color: rgba(255,255,255,0.3);
+  }
+  .cf-group input,
+  .cf-group select,
+  .cf-group textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.85rem 1rem;
+    font-family: var(--body); font-size: 0.85rem; font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    width: 100%; outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  .cf-group select option { background: var(--deep); }
+  .cf-group input::placeholder,
+  .cf-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+  .cf-group input:focus,
+  .cf-group select:focus,
+  .cf-group textarea:focus {
+    border-color: var(--terra);
+    background: rgba(255,255,255,0.06);
+  }
+  .cf-group textarea { resize: none; height: 110px; }
+  .btn-send {
+    display: block; width: 100%;
+    padding: 1rem; margin-top: 0.5rem;
+    font-family: var(--body); font-size: 0.65rem;
+    letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500;
+    background: var(--terra); color: #fff;
+    border: 1px solid var(--terra);
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .btn-send:hover { background: #a36a44; border-color: #a36a44; }
+  .form-success {
+    display: none; padding: 3.5rem 2rem;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .form-success h3 {
+    font-family: var(--display); font-size: 2rem;
+    font-weight: 500; color: var(--terra); margin-bottom: 0.75rem;
+  }
+  .form-success p { font-size: 0.85rem; font-weight: 300; color: rgba(255,255,255,0.4); }
+  /* map */
+  .contact-map-col {
+    position: relative;
+    padding: 4rem 0 6rem 4rem;
+    display: flex; flex-direction: column;
+  }
+  .contact-map-col h3 {
+    font-family: var(--display); font-size: 1.7rem;
+    font-weight: 500; color: #fff; margin-bottom: 2.25rem;
+  }
+  .map-frame {
+    flex: 1; position: relative;
+    min-height: 340px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .map-frame iframe {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border: 0; display: block;
+    filter: grayscale(30%) contrast(90%) brightness(80%);
+    transition: filter 0.4s;
+  }
+  .map-frame:hover iframe { filter: grayscale(10%) contrast(95%) brightness(90%); }
+  .map-pin-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(26,24,22,0.88) 0%, transparent 100%);
+    padding: 2rem 1.5rem 1.25rem;
+    pointer-events: none;
+  }
+  .map-pin-label p {
+    font-size: 0.8rem; font-weight: 300;
+    color: rgba(255,255,255,0.65); line-height: 1.6;
+  }
+  .map-pin-label strong {
+    font-size: 0.88rem; font-weight: 400; color: #fff;
+    display: block; margin-bottom: 0.2rem;
+  }
+  .map-open-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 1.25rem;
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 500; color: var(--terra);
+    transition: gap 0.25s;
+  }
+  .map-open-link:hover { gap: 0.9rem; }
+  .map-open-link::after { content: '→'; }
+
+  /* ─────────────────────────────────
+     FOOTER
+  ───────────────────────────────── */
+  footer { background: var(--ink); }
+  .footer-main {
+    display: grid; grid-template-columns: 2fr 1fr 1.4fr 1.6fr;
+    gap: 3rem; padding: 5rem 0 4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: var(--display); font-size: 1.65rem;
+    font-weight: 500; letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.85); display: block; margin-bottom: 1rem;
+  }
+  .footer-tagline {
+    font-size: 0.8rem; font-weight: 300;
+    line-height: 1.8; color: rgba(255,255,255,0.3);
+    max-width: 240px; display: block; margin-bottom: 2rem;
+  }
+  .footer-social { display: flex; gap: 0.75rem; }
+  .footer-social a {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.3);
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .footer-social a:hover { border-color: var(--terra); color: var(--terra); }
+  .footer-social svg { width: 14px; height: 14px; }
+  .footer-col h5 {
+    font-size: 0.58rem; letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 500;
+    color: rgba(255,255,255,0.3); margin-bottom: 1.5rem;
+  }
+  .footer-col a {
+    display: block; font-size: 0.82rem; font-weight: 300;
+    color: rgba(255,255,255,0.45); margin-bottom: 0.7rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: rgba(255,255,255,0.8); }
+  .footer-col p {
+    font-size: 0.8rem; font-weight: 300;
+    line-height: 1.9; color: rgba(255,255,255,0.3);
+    margin-bottom: 0.6rem;
+  }
+  .footer-newsletter h5 {
+    font-size: 0.58rem; letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 500;
+    color: rgba(255,255,255,0.3); margin-bottom: 1.5rem;
+  }
+  .footer-newsletter p {
+    font-size: 0.8rem; font-weight: 300;
+    color: rgba(255,255,255,0.3); line-height: 1.8; margin-bottom: 1.25rem;
+  }
+  .newsletter-form {
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .newsletter-form input {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.75rem 1rem;
+    font-family: var(--body); font-size: 0.82rem; font-weight: 300;
+    color: rgba(255,255,255,0.7); outline: none; width: 100%;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.2); }
+  .newsletter-form input:focus { border-color: var(--terra); }
+  .newsletter-form button {
+    padding: 0.7rem;
+    font-family: var(--body); font-size: 0.62rem;
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.5);
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: background 0.25s, border-color 0.25s, color 0.25s;
+  }
+  .newsletter-form button:hover {
+    background: var(--terra); border-color: var(--terra); color: #fff;
+  }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.75rem 0; flex-wrap: wrap; gap: 0.75rem;
+  }
+  .footer-bottom span {
+    font-size: 0.68rem; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.2); font-weight: 300;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.35); transition: color 0.2s; }
+  .footer-bottom a:hover { color: rgba(255,255,255,0.7); }
+
+  /* ─────────────────────────────────
+     SCROLL REVEAL
+  ───────────────────────────────── */
+  [data-sr] {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  [data-sr].in { opacity: 1; transform: none; }
+  [data-sr="1"] { transition-delay: 0.1s; }
+  [data-sr="2"] { transition-delay: 0.2s; }
+  [data-sr="3"] { transition-delay: 0.3s; }
+
+  /* ─────────────────────────────────
+     LIGHTBOX
+  ───────────────────────────────── */
+  .lb {
+    display: none; position: fixed; inset: 0;
+    background: rgba(10,9,8,0.92);
+    z-index: 1000;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .lb.open { display: flex; }
+  .lb img { max-width: 90vw; max-height: 85vh; object-fit: contain; }
+  .lb-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 44px; height: 44px;
+    background: transparent; border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .lb-close:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+  /* ─────────────────────────────────
+     RESPONSIVE
+  ───────────────────────────────── */
+  @media (max-width: 1024px) {
+    .about-main { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+    .rooms-grid { grid-template-columns: 1fr 1fr; }
+    .am-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .footer-main { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    .gal-grid { grid-template-rows: 200px 200px; }
+  }
+  @media (max-width: 900px) {
+    .nav-links, .nav-social, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+
+    .hero-facts-inner { grid-template-columns: 1fr 1fr; }
+    .hero-fact:nth-child(2) { border-right: none; }
+    .hero-fact:nth-child(1), .hero-fact:nth-child(2) { border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+    .about-main { grid-template-columns: 1fr; }
+    .about-img-col { max-width: 420px; }
+    .about-badge { bottom: -1rem; right: -1rem; }
+
+    .host-inner { grid-template-columns: auto 1fr; gap: 1.5rem; }
+    .host-meta { grid-column: 1 / -1; text-align: left; margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+    .host-meta .hm-row { justify-content: flex-start; }
+
+    .gallery-top p { text-align: left; }
+    .gal-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px 200px; }
+    .gal-tile.big { grid-column: 1 / 3; grid-row: 1 / 2; }
+
+    .rooms-top p { text-align: left; }
+    .rates-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    .reviews-top { grid-template-columns: 1fr; gap: 2rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+
+    .am-top p { text-align: left; }
+
+    .contact-info-strip { grid-template-columns: 1fr; }
+    .contact-info-block { border-right: none; padding: 2.5rem 0 !important; border-bottom: 1px solid var(--rule-lt); }
+    .contact-info-block:last-child { border-bottom: none; }
+    .contact-body { grid-template-columns: 1fr; }
+    .contact-form-wrap { border-right: none; padding-right: 0; padding-bottom: 3rem; border-bottom: 1px solid var(--rule-lt); }
+    .contact-map-col { padding-left: 0; padding-top: 3rem; }
+    .map-frame { min-height: 300px; }
+
+    .contact-head-note { text-align: left; }
+  }
+  @media (max-width: 640px) {
+    .hero-content h1 { font-size: clamp(2.8rem, 10vw, 4rem); }
+    .about-main { padding-bottom: 5rem; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .about-stat:first-child { border-right: 1px solid var(--rule); padding-right: 1.5rem; }
+    .about-stat:nth-child(2) { border-right: none; padding: 1.75rem 0 1.75rem 1.5rem; }
+    .about-stat:last-child { grid-column: 1/-1; border-right: none; border-top: 1px solid var(--rule); padding-left: 0; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .am-grid { grid-template-columns: 1fr; }
+    .rating-breakdown { grid-template-columns: 1fr; }
+    .cf-row { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
+    .contact-head { padding: 5rem 0 3.5rem; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ════════ NAV ════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Casa Lina</a>
+    <ul class="nav-links">
+      <li><a href="#about" data-section="about">The House</a></li>
+      <li><a href="#gallery" data-section="gallery">Gallery</a></li>
+      <li><a href="#rooms" data-section="rooms">Rooms</a></li>
+      <li><a href="#amenities" data-section="amenities">Amenities</a></li>
+      <li><a href="#rates" data-section="rates">Rates</a></li>
+      <li><a href="#reviews" data-section="reviews">Reviews</a></li>
+    </ul>
+    <div class="nav-social">
+      <a href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="4.5"/>
+          <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="Airbnb">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2c-2.6 0-4.4 1.8-5.3 4-1 2.4-2.9 6.5-4.4 9.4-1 2-.5 4.2 1.3 5.3 1.7 1.1 4 .8 5.3-.7l3.1-3.5 3.1 3.5c1.3 1.5 3.6 1.8 5.3.7 1.8-1.1 2.3-3.3 1.3-5.3-1.5-2.9-3.4-7-4.4-9.4C16.4 3.8 14.6 2 12 2zm0 14.5l-2.8 3.2c-.6.7-1.7.9-2.5.3-.9-.5-1.1-1.6-.6-2.5C7.4 14.8 9.2 11 10.1 8.7c.4-.9 1-1.7 1.9-1.7s1.5.8 1.9 1.7c.9 2.3 2.7 6.1 4 8.8.5.9.3 2-.6 2.5-.8.6-1.9.4-2.5-.3L12 16.5z"/>
+        </svg>
+      </a>
+      <a href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+    </div>
+    <a href="#contact" class="nav-cta">Book a Stay</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-drawer" id="drawer">
+  <a href="#about">The House</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#rooms">Rooms</a>
+  <a href="#amenities">Amenities</a>
+  <a href="#rates">Rates</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Book a Stay</a>
+</div>
+
+<!-- ════════ HERO ════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Tagaytay Ridge &mdash; Above Taal Lake</p>
+    <h1>A small house,<br><em>with a long view.</em></h1>
+    <p class="hero-sub">Two bedrooms. One terrace. The whole of Taal Lake at the foot of it. Hosted privately. Open year-round.</p>
+    <div class="hero-actions">
+      <a href="#rates" class="btn-hero-primary">Check Availability</a>
+      <a href="#gallery" class="btn-hero-ghost">View the House</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+  <div class="hero-facts">
+    <div class="hero-facts-inner">
+      <div class="hero-fact">
+        <span class="hf-num">4</span>
+        <span class="hf-lbl">Guests</span>
+      </div>
+      <div class="hero-fact">
+        <span class="hf-num">2</span>
+        <span class="hf-lbl">Bedrooms</span>
+      </div>
+      <div class="hero-fact">
+        <span class="hf-num">2</span>
+        <span class="hf-lbl">Bathrooms</span>
+      </div>
+      <div class="hero-fact">
+        <span class="hf-num">120 m²</span>
+        <span class="hf-lbl">Floor area</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT ════════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-main">
+
+      <div class="about-img-col" data-sr>
+        <div class="about-img-frame">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=900&q=85" alt="Living area at Casa Lina, with morning light through the terrace doors">
+        </div>
+        <div class="about-badge">
+          <span class="about-badge-num">4.96</span>
+          <span class="about-badge-lbl">Airbnb Rating</span>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <span class="eyebrow" data-sr>The House</span>
+        <h2 data-sr>Built for the view, <em>kept simple.</em></h2>
+        <p data-sr>Casa Lina sits on the ridge that overlooks Taal. The lot is small, the house smaller — we kept it that way on purpose. One open living room, two bedrooms, and a terrace that does most of the talking. The lake is in front of you from the moment you open the curtains.</p>
+        <p data-sr="1">We finished it in 2021 with materials that age well — narra floors, lime-washed walls, brass fixtures that will tarnish properly over time. Nothing here is glossy. Nothing here is meant to be replaced in five years. The intent was a house that gets better the more it's lived in.</p>
+        <p data-sr="2">It's a quiet stay. We don't host parties, and we don't take groups larger than four. That's the deal. In exchange, you get a house that's yours for the weekend — no shared walls, no front desk, no neighbours on the other side of the kitchen.</p>
+        <div class="about-stats" data-sr="3">
+          <div class="about-stat">
+            <span class="stat-num">2021</span>
+            <span class="stat-lbl">Year built</span>
+          </div>
+          <div class="about-stat">
+            <span class="stat-num">180°</span>
+            <span class="stat-lbl">Lake view</span>
+          </div>
+          <div class="about-stat">
+            <span class="stat-num">450m</span>
+            <span class="stat-lbl">From Sky Ranch</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="host-strip">
+    <div class="wrap">
+      <div class="host-inner" data-sr>
+        <div class="host-avatar">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="Lina, the host of Casa Lina">
+        </div>
+        <div class="host-body">
+          <span class="host-label">Your Host</span>
+          <h4>Lina Reyes</h4>
+          <p>I grew up in Tagaytay and built this house with my husband on the lot my parents left us. I live ten minutes away. If you need anything during your stay, I'll be the one answering.</p>
+        </div>
+        <div class="host-meta">
+          <div class="hm-row">
+            <span class="hm-num">5</span>
+            <span class="hm-lbl">Years hosting</span>
+          </div>
+          <div class="hm-row">
+            <span class="hm-num">240+</span>
+            <span class="hm-lbl">Reviews</span>
+          </div>
+          <div class="hm-row">
+            <span class="hm-num">Superhost</span>
+            <span class="hm-lbl">Since 2022</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ GALLERY ════════ -->
+<section id="gallery">
+  <div class="wrap">
+
+    <div class="gallery-top">
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:1.25rem;" data-sr>Walk Through</span>
+        <h2 data-sr>Every room <em>has a window.</em></h2>
+      </div>
+      <p data-sr>Photographed in natural light over a quiet weekend in November. No staging, no rented props — this is what the house looks like.</p>
+    </div>
+
+    <div class="gal-grid" data-sr="1">
+      <div class="gal-tile big" data-img="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1400&q=85">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&q=85" alt="Terrace overlooking Taal Lake at golden hour">
+        <span class="gal-cap">Terrace · Sunset</span>
+      </div>
+      <div class="gal-tile" data-img="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=1400&q=85">
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=85" alt="Master bedroom with linen sheets">
+        <span class="gal-cap">Bedroom · One</span>
+      </div>
+      <div class="gal-tile" data-img="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=85">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=85" alt="Kitchen with brass fixtures and white tile">
+        <span class="gal-cap">Kitchen</span>
+      </div>
+      <div class="gal-tile" data-img="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1400&q=85">
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=700&q=85" alt="Bathroom with stone basin">
+        <span class="gal-cap">Bath · One</span>
+      </div>
+      <div class="gal-tile" data-img="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1400&q=85">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=700&q=85" alt="Living room with low-slung couch and window light">
+        <span class="gal-cap">Living Area</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ ROOMS ════════ -->
+<section id="rooms">
+  <div class="wrap">
+
+    <div class="rooms-top">
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:1.25rem;" data-sr>Where You'll Sleep</span>
+        <h2 data-sr>Three rooms,<br><em>each with its own light.</em></h2>
+      </div>
+      <p data-sr>Sleeps four comfortably. We provide fresh linen on the day of arrival and a second set inside the linen closet for longer stays.</p>
+    </div>
+
+    <div class="rooms-grid">
+
+      <div class="room-card" data-sr>
+        <div class="room-img-frame">
+          <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=85" alt="The Ridge Room — master bedroom">
+        </div>
+        <span class="room-num">01 · The Ridge Room</span>
+        <h3>Master Bedroom</h3>
+        <p>King bed, blackout linen curtains, and the lake view straight through the east-facing window. Wake up to the sunrise hitting the volcano — it's the reason we built the room this way.</p>
+        <div class="room-specs">
+          <span class="room-spec">King Bed</span>
+          <span class="room-spec">Ensuite</span>
+          <span class="room-spec">Lake View</span>
+          <span class="room-spec">Sleeps 2</span>
+        </div>
+      </div>
+
+      <div class="room-card" data-sr="1">
+        <div class="room-img-frame">
+          <img src="https://images.unsplash.com/photo-1631049552057-403cdb8f0658?w=800&q=85" alt="The Garden Room — second bedroom">
+        </div>
+        <span class="room-num">02 · The Garden Room</span>
+        <h3>Second Bedroom</h3>
+        <p>Two single beds that convert to a queen on request. Faces the pomelo trees on the side garden. Quieter than the master if you're a light sleeper or travelling with kids.</p>
+        <div class="room-specs">
+          <span class="room-spec">2 Singles / 1 Queen</span>
+          <span class="room-spec">Garden View</span>
+          <span class="room-spec">Sleeps 2</span>
+        </div>
+      </div>
+
+      <div class="room-card" data-sr="2">
+        <div class="room-img-frame">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&q=85" alt="The Terrace — outdoor living space">
+        </div>
+        <span class="room-num">03 · The Terrace</span>
+        <h3>Outdoor Living</h3>
+        <p>The room you'll spend the most time in, even though there are no walls. Twelve feet of bench seating, a low table for coffee, and a gas brazier for the cold nights. Heated lamps overhead.</p>
+        <div class="room-specs">
+          <span class="room-spec">Seats 6</span>
+          <span class="room-spec">Brazier</span>
+          <span class="room-spec">Heated</span>
+          <span class="room-spec">Lake View</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ AMENITIES ════════ -->
+<section id="amenities">
+  <div class="wrap">
+
+    <div class="am-top">
+      <div>
+        <span class="eyebrow" data-sr>What's Inside</span>
+        <h2 data-sr>Stocked, set up, <em>and tested.</em></h2>
+      </div>
+      <p data-sr>Everything below is in the house when you arrive. We do a checklist before each turnover — if something is missing or broken, message us and we'll bring it within the hour.</p>
+    </div>
+
+    <div class="am-grid">
+
+      <div class="am-cat" data-sr>
+        <h4>Kitchen</h4>
+        <ul class="am-list">
+          <li>Induction stove (4-burner)</li>
+          <li>Full oven & microwave</li>
+          <li>Espresso machine & grinder</li>
+          <li>French press, kettle, drip</li>
+          <li>Knives, pans, full cookware</li>
+          <li>Dishwasher</li>
+          <li>Filtered drinking water</li>
+          <li>Welcome basket on arrival</li>
+        </ul>
+      </div>
+
+      <div class="am-cat" data-sr="1">
+        <h4>Comfort</h4>
+        <ul class="am-list">
+          <li>Air-conditioning (all rooms)</li>
+          <li>Heated terrace lamps</li>
+          <li>Memory-foam mattresses</li>
+          <li>Linen sheets (cotton-blend)</li>
+          <li>Extra duvets in the closet</li>
+          <li>Blackout curtains</li>
+          <li>Iron & ironing board</li>
+          <li>Hair dryer (×2)</li>
+        </ul>
+      </div>
+
+      <div class="am-cat" data-sr="2">
+        <h4>Connected</h4>
+        <ul class="am-list">
+          <li>Fibre WiFi (300 Mbps)</li>
+          <li>Smart TV with Netflix</li>
+          <li>Bluetooth speaker</li>
+          <li>Vinyl record player</li>
+          <li>Curated book shelf</li>
+          <li>Workspace with monitor</li>
+          <li>UK & US adapter sockets</li>
+          <li>USB-C charging points</li>
+        </ul>
+      </div>
+
+      <div class="am-cat" data-sr="3">
+        <h4>Outdoors</h4>
+        <ul class="am-list">
+          <li>Private terrace (12m)</li>
+          <li>Gas brazier & firewood</li>
+          <li>Bench seating for 6</li>
+          <li>Small herb garden</li>
+          <li>Pomelo & calamansi trees</li>
+          <li>Gated parking (×2)</li>
+          <li>EV charger (Type 2)</li>
+          <li>Yoga mat & hammock</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ RATES ════════ -->
+<section id="rates">
+  <div class="wrap">
+
+    <div class="rates-top">
+      <span class="eyebrow" data-sr>What It Costs</span>
+      <h2 data-sr="1">Pick a length, <em>not a tier.</em></h2>
+      <p data-sr="2">The rate is the rate. No cleaning fees stacked on at checkout, no service charges hidden in the breakdown. Longer stays cost less per night — that's it.</p>
+    </div>
+
+    <div class="rates-grid">
+
+      <div class="rate-card" data-sr>
+        <span class="rate-label">Weeknight</span>
+        <span class="rate-num">₱6,800</span>
+        <span class="rate-unit">per night · Sun–Thu</span>
+        <ul class="rate-list">
+          <li><strong>2-night minimum</strong></li>
+          <li>Full house, 4 guests</li>
+          <li>Cleaning included</li>
+          <li>3pm check-in, 11am check-out</li>
+          <li>Free cancellation 7 days out</li>
+        </ul>
+        <a href="#contact" class="rate-btn">Book Weeknight</a>
+      </div>
+
+      <div class="rate-card featured" data-sr="1">
+        <span class="rate-tag">Most Booked</span>
+        <span class="rate-label">Weekend</span>
+        <span class="rate-num">₱8,900</span>
+        <span class="rate-unit">per night · Fri–Sat</span>
+        <ul class="rate-list">
+          <li><strong>2-night minimum</strong></li>
+          <li>Full house, 4 guests</li>
+          <li>Cleaning included</li>
+          <li>Welcome basket included</li>
+          <li>Late check-out (1pm)</li>
+        </ul>
+        <a href="#contact" class="rate-btn">Book Weekend</a>
+      </div>
+
+      <div class="rate-card" data-sr="2">
+        <span class="rate-label">Weekly</span>
+        <span class="rate-num">₱42,000</span>
+        <span class="rate-unit">per week · 7 nights</span>
+        <ul class="rate-list">
+          <li><strong>~₱6,000 per night</strong></li>
+          <li>Mid-stay cleaning included</li>
+          <li>Fresh linen on day 4</li>
+          <li>Welcome basket + groceries</li>
+          <li>Flexible check-in/out</li>
+        </ul>
+        <a href="#contact" class="rate-btn">Book Weekly</a>
+      </div>
+
+    </div>
+
+    <p class="rates-note" data-sr="3">Holiday weeks (Dec 20 – Jan 5, Holy Week) priced at ₱11,500/night with a 3-night minimum. We hold a refundable ₱5,000 security deposit, returned within 48 hours of check-out.</p>
+
+  </div>
+</section>
+
+<!-- ════════ REVIEWS ════════ -->
+<section id="reviews">
+  <div class="wrap">
+
+    <div class="reviews-top">
+      <div data-sr>
+        <span class="eyebrow" style="display:block;margin-bottom:1.25rem;">What Guests Say</span>
+        <h2>The house <em>does the talking.</em></h2>
+        <div class="rating-overall">
+          <span class="rating-num">4.96</span>
+          <div class="rating-meta">
+            <strong>241 reviews</strong><br>
+            on Airbnb, last 5 years
+          </div>
+        </div>
+      </div>
+      <div class="rating-breakdown" data-sr="1">
+        <div class="rb-row">
+          <span class="rb-label">Cleanliness</span>
+          <div class="rb-score"><div class="rb-bar" style="--w:100%"></div><span class="rb-val">5.0</span></div>
+        </div>
+        <div class="rb-row">
+          <span class="rb-label">Communication</span>
+          <div class="rb-score"><div class="rb-bar" style="--w:100%"></div><span class="rb-val">5.0</span></div>
+        </div>
+        <div class="rb-row">
+          <span class="rb-label">Check-in</span>
+          <div class="rb-score"><div class="rb-bar" style="--w:99%"></div><span class="rb-val">4.9</span></div>
+        </div>
+        <div class="rb-row">
+          <span class="rb-label">Accuracy</span>
+          <div class="rb-score"><div class="rb-bar" style="--w:99%"></div><span class="rb-val">4.9</span></div>
+        </div>
+        <div class="rb-row">
+          <span class="rb-label">Location</span>
+          <div class="rb-score"><div class="rb-bar" style="--w:96%"></div><span class="rb-val">4.8</span></div>
+        </div>
+        <div class="rb-row">
+          <span class="rb-label">Value</span>
+          <div class="rb-score"><div class="rb-bar" style="--w:94%"></div><span class="rb-val">4.7</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="review-card" data-sr>
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"The photos undersell it. We stayed three nights and didn't leave the terrace once except for meals. Lina dropped off fresh pandesal in the morning. The brazier on the second night was the moment we decided we'd be back."</blockquote>
+        <div class="review-author">
+          <div class="ra-avatar">M</div>
+          <div class="ra-body">
+            <strong>Mika & Jorge</strong>
+            <span>Makati · Nov 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card" data-sr="1">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"It's a small house — that's the point. Every corner is considered. The vinyl shelf alone is worth the trip. We've stayed at the bigger compounds nearby and this beat all of them."</blockquote>
+        <div class="review-author">
+          <div class="ra-avatar">A</div>
+          <div class="ra-body">
+            <strong>Andrea L.</strong>
+            <span>Singapore · Oct 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card" data-sr="2">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"Brought my parents and our two-year-old. The garden room with the singles pushed together was perfect for the little one. Lina was responsive within minutes when we needed an extra crib."</blockquote>
+        <div class="review-author">
+          <div class="ra-avatar">R</div>
+          <div class="ra-body">
+            <strong>Reagan T.</strong>
+            <span>Quezon City · Sep 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card" data-sr>
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"Came up for a working week. The fibre is genuinely fast, the workspace is sized for an external monitor (rare), and the coffee setup at home is better than any café within ten minutes. Stayed seven nights, would book a month."</blockquote>
+        <div class="review-author">
+          <div class="ra-avatar">D</div>
+          <div class="ra-body">
+            <strong>Dani O.</strong>
+            <span>Cebu · Aug 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card" data-sr="1">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"Booked it for my wife's birthday. Lina hid a small cake in the fridge with a note. That kind of touch is why people leave the five stars — it's not staged hospitality, it's just thoughtfulness."</blockquote>
+        <div class="review-author">
+          <div class="ra-avatar">J</div>
+          <div class="ra-body">
+            <strong>Jonas R.</strong>
+            <span>Pasig · Jul 2025</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card" data-sr="2">
+        <div class="review-stars">★★★★★</div>
+        <blockquote>"Honest review: the road up is a bit of a climb if you have a low car, but once you're at the house everything else is exactly as advertised. The view, the quiet, the bed. Sleep was the best I've had in months."</blockquote>
+        <div class="review-author">
+          <div class="ra-avatar">P</div>
+          <div class="ra-body">
+            <strong>Patricia G.</strong>
+            <span>Alabang · Jun 2025</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ CONTACT ════════ -->
+<section id="contact">
+  <div class="wrap">
+
+    <div class="contact-head">
+      <div class="contact-head-inner">
+        <div>
+          <span class="eyebrow" data-sr>Reserve a Stay</span>
+          <h2 data-sr="1">Tell us when you'd like<br><em>to come up.</em></h2>
+        </div>
+        <p class="contact-head-note" data-sr="2">We reply within a few hours, usually faster. For same-week stays, give us a call directly.</p>
+      </div>
+    </div>
+
+    <div class="contact-info-strip">
+      <div class="contact-info-block" data-sr>
+        <span class="ci-label">Address</span>
+        <div class="ci-body">
+          <strong>Casa Lina</strong>
+          14 Mahogany Lane<br>
+          Iruhin East, Tagaytay 4120<br><br>
+          Exact pin shared after booking.<br>
+          5 min from Sky Ranch.
+        </div>
+      </div>
+      <div class="contact-info-block" data-sr="1">
+        <span class="ci-label">Check-in / Out</span>
+        <div class="ci-body">
+          <div class="hours-list">
+            <div class="hours-row"><span>Check-in</span><span>3:00 pm – 9:00 pm</span></div>
+            <div class="hours-row"><span>Check-out</span><span>11:00 am</span></div>
+            <div class="hours-row"><span>Late check-out</span><span>1:00 pm (wkd)</span></div>
+            <div class="hours-row"><span>Quiet hours</span><span>10:00 pm – 7:00 am</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-info-block" data-sr="2">
+        <span class="ci-label">Get in Touch</span>
+        <div class="ci-body">
+          <a href="tel:+639171234567">+63 917 123 4567</a><br>
+          <a href="mailto:stay@casalina.ph">stay@casalina.ph</a><br>
+          <a href="#" style="color:rgba(255,255,255,0.35);">@casalina.tagaytay</a>
+        </div>
+        <div class="contact-social">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4.5"/>
+              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Airbnb">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2c-2.6 0-4.4 1.8-5.3 4-1 2.4-2.9 6.5-4.4 9.4-1 2-.5 4.2 1.3 5.3 1.7 1.1 4 .8 5.3-.7l3.1-3.5 3.1 3.5c1.3 1.5 3.6 1.8 5.3.7 1.8-1.1 2.3-3.3 1.3-5.3-1.5-2.9-3.4-7-4.4-9.4C16.4 3.8 14.6 2 12 2zm0 14.5l-2.8 3.2c-.6.7-1.7.9-2.5.3-.9-.5-1.1-1.6-.6-2.5C7.4 14.8 9.2 11 10.1 8.7c.4-.9 1-1.7 1.9-1.7s1.5.8 1.9 1.7c.9 2.3 2.7 6.1 4 8.8.5.9.3 2-.6 2.5-.8.6-1.9.4-2.5-.3L12 16.5z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-body">
+      <!-- FORM -->
+      <div class="contact-form-wrap" data-sr>
+        <h3>Send a booking request</h3>
+        <form class="cform" id="cform" onsubmit="sendForm(event)">
+          <div class="cf-row">
+            <div class="cf-group">
+              <label for="fn">Full Name</label>
+              <input type="text" id="fn" name="name" placeholder="Your name" required>
+            </div>
+            <div class="cf-group">
+              <label for="em">Email</label>
+              <input type="email" id="em" name="email" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="cf-row">
+            <div class="cf-group">
+              <label for="ci">Check-in</label>
+              <input type="date" id="ci" name="checkin" required>
+            </div>
+            <div class="cf-group">
+              <label for="co">Check-out</label>
+              <input type="date" id="co" name="checkout" required>
+            </div>
+          </div>
+          <div class="cf-row">
+            <div class="cf-group">
+              <label for="gs">Guests</label>
+              <select id="gs" name="guests" required>
+                <option value="" disabled selected>How many?</option>
+                <option>1 guest</option>
+                <option>2 guests</option>
+                <option>3 guests</option>
+                <option>4 guests</option>
+              </select>
+            </div>
+            <div class="cf-group">
+              <label for="rs">Reason for stay</label>
+              <select id="rs" name="reason" required>
+                <option value="" disabled selected>Select one</option>
+                <option>Weekend getaway</option>
+                <option>Anniversary / Birthday</option>
+                <option>Family trip</option>
+                <option>Work / Remote</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="cf-group">
+            <label for="msg">Anything we should know</label>
+            <textarea id="msg" name="message" placeholder="Allergies, special requests, arrival time…"></textarea>
+          </div>
+          <button type="submit" class="btn-send">Send Booking Request</button>
+        </form>
+        <div class="form-success" id="fsuccess">
+          <h3>Request received.</h3>
+          <p>We'll confirm availability and reply within a few hours. Looking forward to having you at Casa Lina.</p>
+        </div>
+      </div>
+
+      <!-- MAP -->
+      <div class="contact-map-col" data-sr="1">
+        <h3>Where to find us</h3>
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15494.5!2d120.9408!3d14.1056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd6c69a3e9bd25%3A0x4e0e3c1f5d7b0e0b!2sTagaytay%2C%20Cavite!5e0!3m2!1sen!2sph!4v1700000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Casa Lina location — Tagaytay, Cavite">
+          </iframe>
+          <div class="map-pin-label">
+            <strong>Casa Lina</strong>
+            <p>Iruhin East, Tagaytay — exact pin shared after booking</p>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Tagaytay+Cavite" target="_blank" rel="noopener" class="map-open-link">Open in Google Maps</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <span class="footer-logo">Casa Lina</span>
+        <span class="footer-tagline">A small house with a long view. Privately hosted on the Tagaytay ridge above Taal Lake.</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4.5"/>
+              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Airbnb">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2c-2.6 0-4.4 1.8-5.3 4-1 2.4-2.9 6.5-4.4 9.4-1 2-.5 4.2 1.3 5.3 1.7 1.1 4 .8 5.3-.7l3.1-3.5 3.1 3.5c1.3 1.5 3.6 1.8 5.3.7 1.8-1.1 2.3-3.3 1.3-5.3-1.5-2.9-3.4-7-4.4-9.4C16.4 3.8 14.6 2 12 2zm0 14.5l-2.8 3.2c-.6.7-1.7.9-2.5.3-.9-.5-1.1-1.6-.6-2.5C7.4 14.8 9.2 11 10.1 8.7c.4-.9 1-1.7 1.9-1.7s1.5.8 1.9 1.7c.9 2.3 2.7 6.1 4 8.8.5.9.3 2-.6 2.5-.8.6-1.9.4-2.5-.3L12 16.5z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#about">The House</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#amenities">Amenities</a>
+        <a href="#rates">Rates</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Book a Stay</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Visit</h5>
+        <p>14 Mahogany Lane<br>Iruhin East, Tagaytay 4120</p>
+        <p style="margin-top:1rem;">
+          Check-in &nbsp;3pm – 9pm<br>
+          Check-out &nbsp;by 11am<br>
+          Quiet &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;10pm – 7am
+        </p>
+        <p style="margin-top:1rem;">
+          <a href="tel:+639171234567">+63 917 123 4567</a><br>
+          <a href="mailto:stay@casalina.ph">stay@casalina.ph</a>
+        </p>
+      </div>
+
+      <div class="footer-newsletter">
+        <h5>Hear about openings</h5>
+        <p>We release the calendar a quarter at a time. Subscribe to know before holiday weekends open.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com" aria-label="Email address">
+          <button type="button">Subscribe</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2025 Casa Lina. All rights reserved.</span>
+      <span><a href="#">@casalina.tagaytay</a></span>
+      <span>Demo Site</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════ LIGHTBOX ════════ -->
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+  /* ── NAV: scroll state + active link ── */
+  const nav   = document.getElementById('nav');
+  const links = document.querySelectorAll('.nav-links a[data-section]');
+  const sects = ['about', 'gallery', 'rooms', 'amenities', 'rates', 'reviews'];
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 60);
+
+    let current = '';
+    sects.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    links.forEach(a => a.classList.toggle('active', a.dataset.section === current));
+  }, { passive: true });
+
+  /* ── NAV: mobile drawer ── */
+  const hamburger = document.getElementById('hamburger');
+  const drawer    = document.getElementById('drawer');
+  hamburger.addEventListener('click', () => {
+    const open = drawer.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+  });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    drawer.classList.remove('open');
+    hamburger.classList.remove('open');
+  }));
+
+  /* ── HERO: entrance animation ── */
+  window.addEventListener('load', () => {
+    document.getElementById('hero').classList.add('loaded');
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const srEls = document.querySelectorAll('[data-sr]');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  srEls.forEach(el => io.observe(el));
+
+  /* ── GALLERY LIGHTBOX ── */
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lbImg');
+  const lbClose = document.getElementById('lbClose');
+  document.querySelectorAll('.gal-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      const src = tile.dataset.img;
+      if (src) { lbImg.src = src; lb.classList.add('open'); }
+    });
+  });
+  lbClose.addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  /* ── DATE FIELDS: set min to today ── */
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('ci').min = today;
+  document.getElementById('co').min = today;
+  document.getElementById('ci').addEventListener('change', e => {
+    document.getElementById('co').min = e.target.value;
+  });
+
+  /* ── CONTACT FORM ── */
+  function sendForm(e) {
+    e.preventDefault();
+    document.getElementById('cform').style.display   = 'none';
+    document.getElementById('fsuccess').style.display = 'block';
+  }
+
+  /* ── NEWSLETTER (demo) ── */
+  document.querySelector('.newsletter-form button').addEventListener('click', function() {
+    const inp = this.previousElementSibling;
+    if (inp.value) { this.textContent = 'Subscribed ✓'; this.disabled = true; inp.disabled = true; }
+  });
+</script>
+
+</body>
+</html>
